@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Dashboard — ExamCore</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#A16207',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#216963',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A8ECE5',
+        'light-on-secondary-container': '#003734',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2E4FF',
+        'light-on-tertiary-container': '#001D36',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#8FD3CC',
+        'dark-on-secondary': '#003734',
+        'dark-secondary-container': '#005550',
+        'dark-on-secondary-container': '#ABEFE8',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#00497E',
+        'dark-on-tertiary-container': '#D2E4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Candidate Portal Sidebar (256px) -->
+  <aside class="w-64 bg-light-surface-container-low border-r border-light-outline-variant/40 min-h-[1024px] flex flex-col justify-between p-4 shrink-0 hidden lg:flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-6">
+      <a href="../landing/PublicLandingPage.html" class="flex items-center gap-2.5 px-2 py-1">
+        <span class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">school</span>
+        </span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">ExamCore</span>
+      </a>
+
+      <nav class="flex flex-col gap-1" aria-label="Candidate navigation">
+        <a href="CandidateDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="../main-exam/MainExaminationInterface.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">assignment</span>
+          <span data-design-text-token="label-lg">Examinations</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+          <span data-design-text-token="label-lg">My Schedule</span>
+        </a>
+        <a href="../exam-results/ExaminationResults.html" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">analytics</span>
+          <span data-design-text-token="label-lg">Results &amp; Performance</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+          <span data-design-text-token="label-lg">Certificates</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">payments</span>
+          <span data-design-text-token="label-lg">Payments</span>
+        </a>
+        <a href="#" class="flex items-center justify-between px-3 py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-body text-label-lg transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span data-design-text-token="label-lg">Notifications</span>
+          </span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-primary text-light-on-primary font-mono text-label-sm tabular-nums">2</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-1 pt-4 border-t border-light-outline-variant/40">
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-body text-label-md">
+        <span class="material-symbols-outlined text-[18px]">person</span>
+        <span data-design-text-token="label-md">My Profile</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-body text-label-md">
+        <span class="material-symbols-outlined text-[18px]">help</span>
+        <span data-design-text-token="label-md">Help &amp; Support</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-high font-body text-label-md">
+        <span class="material-symbols-outlined text-[18px]">settings</span>
+        <span data-design-text-token="label-md">Settings</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Shared App Shell Header -->
+    <header class="w-full bg-light-surface border-b border-light-outline-variant/40 px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Candidate Dashboard</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">University of Lagos • 2026/2027 Session</p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-sm">Device Verified</span>
+        </span>
+        <div class="flex items-center gap-3 pl-3 border-l border-light-outline-variant/40">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCakKM7Y1gQlBZLZx5p8zc6jFnxNIF3WTZv2gAsJyh-ws2tDYhJMeiedNQ_9dEPOfdPcoWsWbC2sn5etcTJg8gtp5-IORh2xgQhzpVycfZPp8lgtte0TGUSsBSgvo5-M__J4cRlsGMm6ehx2_zjBABTLZ-5Fx_V1cEd7f3d7Xa1bg43VoxXelRn0IeIrGjqI2yYR58pM4GRgR8M98FCD0whEbxqHzVbvq_vuRQ_dnm2zXYBb2nP" alt="Tunde Adeyemi" class="w-9 h-9 rounded-full object-cover">
+          <div class="hidden sm:flex flex-col">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Tunde Adeyemi</span>
+            <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant">EXM-2026-04819</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6 max-w-[1200px] flex flex-col gap-8">
+      <!-- Top Metrics Row -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2 h-full">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Registered Exams</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">3</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-secondary">1 active today</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2 h-full">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Average Score</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">81.4%</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Across 6 completed exams</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2 h-full">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Offline Packages</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">1 Ready</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Encrypted &amp; synced 12m ago</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2 h-full">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Pending Payments</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">₦0.00</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">All fees cleared</span>
+        </article>
+      </section>
+
+      <!-- Active / Upcoming Examinations -->
+      <section class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-4">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Active &amp; Upcoming Examinations</h2>
+          <a href="#" data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary hover:underline">Discover More Exams</a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm border-2 border-light-primary/30 flex flex-col justify-between gap-5 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-sm">
+                  <span class="w-2 h-2 rounded-full bg-success"></span>
+                  <span data-design-text-token="label-sm">Window Open Now</span>
+                </span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">PHY-204</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">UNILAG Post-UTME Mock — General Physics</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">60 questions • 120 minutes • Online CBT with auto-save every 10 seconds.</p>
+            </div>
+            <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-light-outline-variant/30">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Closes today at 17:00 WAT</span>
+              <a href="../main-exam/MainExaminationInterface.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Enter Examination</span>
+              </a>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col justify-between gap-5 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-sm">
+                  <span data-design-text-token="label-sm">Scheduled • 18 Dec 2026</span>
+                </span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">ACC-301</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">ICAN Financial Accounting Stage II</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Centre: Yaba CBT Hall B • Seat 42 • Identity &amp; camera check required.</p>
+            </div>
+            <footer class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-light-outline-variant/30">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">09:00 WAT • 150 mins</span>
+              <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg hover:opacity-90 transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg">Run System Check</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Recent Results Table -->
+      <section class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-4">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Recent Examination Results</h2>
+          <a href="../exam-results/ExaminationResults.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary hover:underline">View Full Analytics →</a>
+        </div>
+
+        <div class="bg-light-surface-container-lowest rounded-lg shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant/50 bg-light-surface-container-low/60">
+                <th class="py-3.5 px-5 font-body text-label-md text-light-on-surface-variant">Examination</th>
+                <th class="py-3.5 px-5 font-body text-label-md text-light-on-surface-variant">Date</th>
+                <th class="py-3.5 px-5 font-body text-label-md text-light-on-surface-variant">Score</th>
+                <th class="py-3.5 px-5 font-body text-label-md text-light-on-surface-variant">Status</th>
+                <th class="py-3.5 px-5 font-body text-label-md text-light-on-surface-variant text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant/30">
+              <tr class="hover:bg-light-surface-container-low/40">
+                <td class="py-3.5 px-5 font-body text-body-md text-light-on-surface font-medium">WAEC General Mathematics Practice</td>
+                <td class="py-3.5 px-5 font-body text-body-md text-light-on-surface-variant tabular-nums">10 Dec 2026</td>
+                <td class="py-3.5 px-5 font-mono text-mono-md text-light-on-surface tabular-nums">84 / 100</td>
+                <td class="py-3.5 px-5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Passed</span>
+                </td>
+                <td class="py-3.5 px-5 text-right">
+                  <a href="../exam-results/ExaminationResults.html" class="font-body text-label-md text-light-primary hover:underline">View Slip</a>
+                </td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low/40">
+                <td class="py-3.5 px-5 font-body text-body-md text-light-on-surface font-medium">Use of English — Comprehension &amp; Lexis</td>
+                <td class="py-3.5 px-5 font-body text-body-md text-light-on-surface-variant tabular-nums">04 Dec 2026</td>
+                <td class="py-3.5 px-5 font-mono text-mono-md text-light-on-surface tabular-nums">78 / 100</td>
+                <td class="py-3.5 px-5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Passed</span>
+                </td>
+                <td class="py-3.5 px-5 text-right">
+                  <a href="../exam-results/ExaminationResults.html" class="font-body text-label-md text-light-primary hover:underline">View Slip</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+
+</body></html>

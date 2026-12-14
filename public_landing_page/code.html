@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamCore — Enterprise Computer-Based Testing Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#A16207',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#216963',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A8ECE5',
+        'light-on-secondary-container': '#003734',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2E4FF',
+        'light-on-tertiary-container': '#001D36',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#8FD3CC',
+        'dark-on-secondary': '#003734',
+        'dark-secondary-container': '#005550',
+        'dark-on-secondary-container': '#ABEFE8',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#00497E',
+        'dark-on-tertiary-container': '#D2E4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="w-full bg-light-surface/95 sticky top-0 z-30 border-b border-light-outline-variant/40">
+    <div class="max-w-[1440px] mx-auto px-6 py-4 flex items-center justify-between gap-6">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">school</span>
+        </span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">ExamCore</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#engine" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">CBT Engine</a>
+        <a href="#portals" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Role Portals</a>
+        <a href="#offline" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Offline &amp; Hybrid</a>
+        <a href="#institutions" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Institutions</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="../login/Login.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change shrink-0">
+          <span data-design-text-token="label-lg">Sign In</span>
+        </a>
+        <a href="../candidate-dashboard/CandidateDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+          <span data-design-text-token="label-lg">Explore Portal</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section: Value Statement + Interactive Live Exam Sandbox -->
+    <section class="max-w-[1440px] mx-auto px-6 py-12 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-6">
+          <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">NDPA 2023 Compliant • Online, Offline &amp; Hybrid CBT</span>
+          </div>
+
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Examination Infrastructure Built for Institutional Scale
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Deliver tamper-resistant digital examinations across web, Android, and iOS. Built for universities, secondary schools, examination bodies, and professional certification providers in Nigeria and globally.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="../main-exam/MainExaminationInterface.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Launch Live Exam Demo</span>
+            </a>
+            <a href="../login/Login.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-lg hover:opacity-90 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Register Institution</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-light-outline-variant/50">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">14</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dedicated Role Portals</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">15+</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Question &amp; Media Types</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">100%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Server-Timed Integrity</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Exam Sandbox Card -->
+        <div class="lg:col-span-6">
+          <div class="bg-light-surface-container-lowest rounded-xl p-6 shadow-md border border-light-outline-variant/40 flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-4 pb-4 border-b border-light-outline-variant/40">
+              <div class="flex items-center gap-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-secondary"></span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Interactive Sandbox • General Mathematics</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary bg-light-surface-variant px-3 py-1 rounded-full tabular-nums">00:44:12</span>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Question 12 of 50 • Algebra &amp; Calculus</span>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+                If the gradient of the curve y = ax² + 3x at the point (2, 14) is 11, find the value of the constant a.
+              </p>
+            </div>
+
+            <div id="sandbox-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" onclick="selectSandbox(this)" class="sandbox-opt text-left p-3.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex items-center gap-3 transition-colors duration-state-change">
+                <span class="w-7 h-7 rounded-full bg-light-surface-container text-light-on-surface font-mono text-label-md flex items-center justify-center shrink-0">A</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">a = 1</span>
+              </button>
+              <button type="button" onclick="selectSandbox(this)" class="sandbox-opt text-left p-3.5 rounded-md border-2 border-light-primary bg-light-surface-variant/30 flex items-center gap-3 transition-colors duration-state-change">
+                <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-mono text-label-md flex items-center justify-center shrink-0">B</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">a = 2</span>
+              </button>
+              <button type="button" onclick="selectSandbox(this)" class="sandbox-opt text-left p-3.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex items-center gap-3 transition-colors duration-state-change">
+                <span class="w-7 h-7 rounded-full bg-light-surface-container text-light-on-surface font-mono text-label-md flex items-center justify-center shrink-0">C</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">a = 3</span>
+              </button>
+              <button type="button" onclick="selectSandbox(this)" class="sandbox-opt text-left p-3.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex items-center gap-3 transition-colors duration-state-change">
+                <span class="w-7 h-7 rounded-full bg-light-surface-container text-light-on-surface font-mono text-label-md flex items-center justify-center shrink-0">D</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">a = 4</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cloud_done</span>
+                <span data-design-text-token="label-sm">Answer encrypted &amp; synced</span>
+              </span>
+              <a href="../main-exam/MainExaminationInterface.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary hover:underline">Open Full Exam Engine →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Institutional Trust Strip -->
+    <section id="institutions" class="bg-light-surface-container-low py-8 border-y border-light-outline-variant/30">
+      <div class="max-w-[1440px] mx-auto px-6 flex flex-wrap items-center justify-between gap-6">
+        <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">ENGINEERED FOR MULTI-TENANT ACADEMIC &amp; CERTIFICATION WORKFLOWS</span>
+        <div class="flex flex-wrap items-center gap-8 text-light-on-surface">
+          <span data-design-text-token="title-md" class="font-headline text-title-md">Universities &amp; Polytechnics</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md">Secondary Schools</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md">Professional Certification Bodies</span>
+          <span data-design-text-token="title-md" class="font-headline text-title-md">Corporate Recruitment</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Role-Based Portals & Delivery Modes -->
+    <section id="portals" class="max-w-[1440px] mx-auto px-6 py-16">
+      <div class="flex flex-col gap-3 max-w-2xl mb-10">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">One Ecosystem, Purpose-Built Portals</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+          Every stakeholder works inside an isolated, permission-aware workspace with clear audit trails.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <span class="w-10 h-10 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">person_check</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Candidate Portal</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Exam discovery, timetable, compatibility checks, live CBT delivery, and verified result slips.</p>
+          </div>
+          <a href="../candidate-dashboard/CandidateDashboard.html" data-design-text-token="label-lg" class="font-body text-label-lg text-light-primary hover:underline">Preview Candidate Portal →</a>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <span class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">library_books</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Teacher &amp; Question Bank</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">15+ question types, Moodle XML/CSV/GIFT import, moderation workflows, and rubric grading.</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">LaTeX, Audio &amp; Code Ready</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <span class="w-10 h-10 rounded-md bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">admin_panel_settings</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Invigilation &amp; Proctoring</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Centre attendance registers, extra-time authorization, incident logs, and human-reviewed proctoring.</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Centre &amp; Remote Support</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4 h-full">
+          <div class="flex flex-col gap-3">
+            <span class="w-10 h-10 rounded-md bg-light-surface-container-high text-light-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">account_balance</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Institution &amp; Finance</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Multi-tenant isolation, Paystack &amp; Flutterwave billing, NGN/USD settlements, and audit trails.</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Paystack &amp; Flutterwave</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Offline & Hybrid CBT Callout -->
+    <section id="offline" class="max-w-[1440px] mx-auto px-6 pb-16">
+      <div class="bg-light-inverse-surface text-light-inverse-on-surface rounded-xl p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 flex flex-col gap-3">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-inverse-primary">ONLINE • OFFLINE • HYBRID CBT</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-inverse-on-surface">Zero Lost Answers, Even Without Continuous Internet</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-inverse-on-surface/85 max-w-prose">
+            Encrypted local examination packages, idempotent submission handling, and conflict-safe synchronization protect high-stakes centres from power or network drops.
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex lg:justify-end">
+          <a href="../login/Login.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Access Platform</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-light-outline-variant/40 bg-light-surface-container-low py-8">
+    <div class="max-w-[1440px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">© 2026 ExamCore Assessment Technologies. Independent platform — not affiliated with JAMB, WAEC, or NECO.</span>
+      <div class="flex items-center gap-6">
+        <a href="#" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Privacy &amp; NDPA 2023</a>
+        <a href="#" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Terms of Service</a>
+        <a href="#" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">System Status</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function selectSandbox(btn) {
+      document.querySelectorAll('.sandbox-opt').forEach(el => {
+        el.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-variant/30');
+        el.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+        const badge = el.querySelector('span:first-child');
+        badge.classList.remove('bg-light-primary', 'text-light-on-primary');
+        badge.classList.add('bg-light-surface-container', 'text-light-on-surface');
+      });
+      btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+      btn.classList.add('border-2', 'border-light-primary', 'bg-light-surface-variant/30');
+      const badge = btn.querySelector('span:first-child');
+      badge.classList.remove('bg-light-surface-container', 'text-light-on-surface');
+      badge.classList.add('bg-light-primary', 'text-light-on-primary');
+    }
+  </script>
+
+
+</body></html>

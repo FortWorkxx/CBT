@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Examination — ExamCore</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#A16207',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#216963',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A8ECE5',
+        'light-on-secondary-container': '#003734',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2E4FF',
+        'light-on-tertiary-container': '#001D36',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#8FD3CC',
+        'dark-on-secondary': '#003734',
+        'dark-secondary-container': '#005550',
+        'dark-on-secondary-container': '#ABEFE8',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#00497E',
+        'dark-on-tertiary-container': '#D2E4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant/50 px-6 py-4">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="../teacher-dashboard/TeacherDashboard.html" class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span>Teacher Portal</span>
+        </a>
+        <span class="text-light-outline-variant">/</span>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Create Examination (Step 1 of 2)</h1>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-md hover:bg-light-surface-container-high cursor-pointer shrink-0">Save Draft</button>
+        <a href="../exam-config/ExaminationConfiguration.html" class="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-primary-container shrink-0">Next: Configure Rules →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <section class="lg:col-span-8 flex flex-col gap-6">
+      <div class="bg-light-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-4">
+        <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Examination Details</h2>
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Examination Title</span>
+          <input type="text" value="UNILAG Post-UTME Mock — General Physics" class="w-full px-4 py-2.5 rounded-md border border-light-outline-variant font-body text-body-md">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Category / Level</span>
+            <select class="w-full px-3.5 py-2.5 rounded-md border border-light-outline-variant font-body text-body-md">
+              <option>O-Level / Post-UTME</option>
+              <option>A-Level / JUPEB</option>
+              <option>University Semester Exam</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Subject</span>
+            <select class="w-full px-3.5 py-2.5 rounded-md border border-light-outline-variant font-body text-body-md">
+              <option>Physics</option>
+              <option>General Mathematics</option>
+              <option>Further Mathematics</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface">Description &amp; Scope</span>
+          <textarea rows="2" class="w-full px-4 py-2.5 rounded-md border border-light-outline-variant font-body text-body-md">Covers Mechanics, Waves, Optics, and Electricity for 2026/2027 admission candidates.</textarea>
+        </label>
+      </div>
+
+      <!-- Sections & Question Selection -->
+      <div class="bg-light-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Examination Sections</h2>
+          <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm cursor-pointer">+ Add Section</button>
+        </div>
+
+        <div class="p-4 rounded-lg bg-light-surface-container-low flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Section A: Mechanics &amp; Motion</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">30 Questions • 2 Marks each • Auto-selected from Approved Bank</span>
+          </div>
+          <span class="font-mono text-mono-md text-light-primary tabular-nums">60 Marks</span>
+        </div>
+
+        <div class="p-4 rounded-lg bg-light-surface-container-low flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Section B: Waves, Optics &amp; Electricity</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">30 Questions • 2 Marks each • Auto-selected from Approved Bank</span>
+          </div>
+          <span class="font-mono text-mono-md text-light-primary tabular-nums">60 Marks</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="lg:col-span-4 bg-light-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-4">
+      <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Blueprint Summary</h2>
+      <div class="flex flex-col gap-3 text-body-md">
+        <div class="flex justify-between"><span class="text-light-on-surface-variant">Total Questions</span><span class="font-mono tabular-nums">60</span></div>
+        <div class="flex justify-between"><span class="text-light-on-surface-variant">Total Marks</span><span class="font-mono tabular-nums">120</span></div>
+        <div class="flex justify-between"><span class="text-light-on-surface-variant">Sections</span><span class="font-mono tabular-nums">2</span></div>
+        <div class="flex justify-between"><span class="text-light-on-surface-variant">Target Cohort</span><span>O-Level / UTME</span></div>
+      </div>
+    </aside>
+  </main>
+
+
+
+</body></html>

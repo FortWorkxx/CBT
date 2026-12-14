@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Examination Interface — ExamCore</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#A16207',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#216963',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A8ECE5',
+        'light-on-secondary-container': '#003734',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D2E4FF',
+        'light-on-tertiary-container': '#001D36',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#8FD3CC',
+        'dark-on-secondary': '#003734',
+        'dark-secondary-container': '#005550',
+        'dark-on-secondary-container': '#ABEFE8',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#00497E',
+        'dark-on-tertiary-container': '#D2E4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.005em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.02em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Distraction-Minimized Examination Header -->
+  <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant/50 px-6 py-3.5 sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]">school</span>
+          </span>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">UNILAG Post-UTME Mock — General Physics</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Candidate: Tunde Adeyemi (<span class="font-mono">EXM-2026-04819</span>)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cloud_done</span>
+          <span data-design-text-token="label-sm">Auto-saved 4s ago</span>
+        </span>
+
+        <!-- Server-Authoritative Countdown Timer -->
+        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-light-surface-variant text-light-primary" role="timer" aria-label="Time remaining">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+          <span id="exam-timer" data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums">01:42:18</span>
+        </div>
+
+        <button type="button" onclick="openSubmitModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">task_alt</span>
+          <span data-design-text-token="label-lg">Finish &amp; Submit</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Exam Workspace: Question Stem + Docked Question Navigation Palette -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+    <!-- Left/Center Question Column (8 cols) -->
+    <section class="lg:col-span-8 flex flex-col gap-6">
+      <!-- Section & Progress Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-md">Section A: Mechanics</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Question 14 of 60 • 2 Marks</span>
+        </div>
+
+        <button type="button" id="flag-btn" onclick="toggleFlag()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high font-body text-label-md transition-colors duration-state-change cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>
+          <span id="flag-label" data-design-text-token="label-md">Flag for Review</span>
+        </button>
+      </div>
+
+      <!-- Question Stem Card -->
+      <article class="bg-light-surface-container-lowest rounded-xl p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface max-w-prose text-pretty">
+          A particle moves along a straight line such that its displacement <span class="font-mono">x</span> (in metres) at time <span class="font-mono">t</span> (in seconds) is given by the equation <span class="font-mono font-semibold">x = 3t² - 12t + 5</span>. Calculate the instantaneous velocity of the particle at <span class="font-mono font-semibold">t = 4 seconds</span>.
+        </p>
+
+        <!-- Answer Options -->
+        <div class="flex flex-col gap-3" role="radiogroup" aria-label="Answer options for Question 14">
+          <button type="button" onclick="selectOption(this)" class="opt-card w-full text-left p-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex items-center gap-4 transition-colors duration-state-change cursor-pointer">
+            <span class="opt-letter w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface font-mono text-label-lg flex items-center justify-center shrink-0">A</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">6.0 m/s</span>
+          </button>
+
+          <button type="button" onclick="selectOption(this)" class="opt-card w-full text-left p-4 rounded-md border-2 border-light-primary bg-light-surface-variant/30 flex items-center gap-4 transition-colors duration-state-change cursor-pointer">
+            <span class="opt-letter w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-mono text-label-lg flex items-center justify-center shrink-0">B</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">12.0 m/s</span>
+          </button>
+
+          <button type="button" onclick="selectOption(this)" class="opt-card w-full text-left p-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex items-center gap-4 transition-colors duration-state-change cursor-pointer">
+            <span class="opt-letter w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface font-mono text-label-lg flex items-center justify-center shrink-0">C</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">18.0 m/s</span>
+          </button>
+
+          <button type="button" onclick="selectOption(this)" class="opt-card w-full text-left p-4 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary flex items-center gap-4 transition-colors duration-state-change cursor-pointer">
+            <span class="opt-letter w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface font-mono text-label-lg flex items-center justify-center shrink-0">D</span>
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">24.0 m/s</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Bottom Question Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Previous Question</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="clearSelection()" class="px-4 py-2.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-body text-label-md cursor-pointer shrink-0">Clear Answer</button>
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer shrink-0">
+            <span data-design-text-token="label-lg">Save &amp; Next Question</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Docked Question Navigation Palette (4 cols) -->
+    <aside class="lg:col-span-4 bg-light-surface-container-lowest rounded-xl p-6 shadow-sm flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Question Navigator</h2>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">13 / 60 Answered</span>
+      </div>
+
+      <!-- Legend -->
+      <div class="grid grid-cols-2 gap-2 text-body-sm">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-sm bg-light-secondary"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Answered (13)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-sm bg-light-primary"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Current (14)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-sm bg-warning"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Flagged (2)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-sm bg-light-surface-container-high border border-light-outline-variant"></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Unanswered (45)</span>
+        </div>
+      </div>
+
+      <!-- Question Number Grid (1-30 preview) -->
+      <div class="grid grid-cols-6 gap-2">
+        <button type="button" class="h-9 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-md">1</button>
+        <button type="button" class="h-9 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-md">2</button>
+        <button type="button" class="h-9 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-md">3</button>
+        <button type="button" class="h-9 rounded-sm bg-warning text-on-warning font-mono text-label-md">4</button>
+        <button type="button" class="h-9 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-md">5</button>
+        <button type="button" class="h-9 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-md">6</button>
+        <button type="button" class="h-9 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-md">7</button>
+        <button type="button" class="h-9 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-md">8</button>
+        <button type="button" class="h-9 rounded-sm bg-warning text-on-warning font-mono text-label-md">9</button>
+        <button type="button" class="h-9 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-md">10</button>
+        <button type="button" class="h-9 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-md">11</button>
+        <button type="button" class="h-9 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-md">12</button>
+        <button type="button" class="h-9 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-md">13</button>
+        <button type="button" class="h-9 rounded-sm bg-light-primary text-light-on-primary ring-2 ring-light-primary ring-offset-2 font-mono text-label-md font-bold">14</button>
+        <button type="button" class="h-9 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-label-md">15</button>
+        <button type="button" class="h-9 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-label-md">16</button>
+        <button type="button" class="h-9 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-label-md">17</button>
+        <button type="button" class="h-9 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-label-md">18</button>
+        <button type="button" class="h-9 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-label-md">19</button>
+        <button type="button" class="h-9 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-label-md">20</button>
+        <button type="button" class="h-9 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-label-md">21</button>
+        <button type="button" class="h-9 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-label-md">22</button>
+        <button type="button" class="h-9 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-label-md">23</button>
+        <button type="button" class="h-9 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-label-md">24</button>
+      </div>
+
+      <div class="pt-4 border-t border-light-outline-variant/40 flex flex-col gap-2">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Unanswered questions trigger a confirmation warning before final submission.</span>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Submission Confirmation Modal -->
+  <div id="submit-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-6">
+    <div class="bg-light-surface-container-lowest rounded-xl max-w-md w-full p-6 shadow-xl flex flex-col gap-5" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+      <div class="flex items-start gap-3">
+        <span class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]">warning</span>
+        </span>
+        <div class="flex flex-col gap-1">
+          <h3 id="submit-modal-title" data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Submit Examination?</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">You have 45 unanswered questions and 2 flagged questions. Once submitted, answers cannot be edited.</p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeSubmitModal()" class="px-5 py-2.5 rounded-full bg-light-surface-container-low text-light-on-surface font-body text-label-lg hover:bg-light-surface-container-high cursor-pointer">Return to Exam</button>
+        <a href="../exam-results/ExaminationResults.html" class="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-primary-container">Confirm &amp; Submit</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function selectOption(btn) {
+      document.querySelectorAll('.opt-card').forEach(el => {
+        el.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-variant/30');
+        el.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+        const letter = el.querySelector('.opt-letter');
+        letter.classList.remove('bg-light-primary', 'text-light-on-primary');
+        letter.classList.add('bg-light-surface-container', 'text-light-on-surface');
+      });
+      btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+      btn.classList.add('border-2', 'border-light-primary', 'bg-light-surface-variant/30');
+      const letter = btn.querySelector('.opt-letter');
+      letter.classList.remove('bg-light-surface-container', 'text-light-on-surface');
+      letter.classList.add('bg-light-primary', 'text-light-on-primary');
+    }
+    function clearSelection() {
+      document.querySelectorAll('.opt-card').forEach(el => {
+        el.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-variant/30');
+        el.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+        const letter = el.querySelector('.opt-letter');
+        letter.classList.remove('bg-light-primary', 'text-light-on-primary');
+        letter.classList.add('bg-light-surface-container', 'text-light-on-surface');
+      });
+    }
+    function toggleFlag() {
+      const btn = document.getElementById('flag-btn');
+      const lbl = document.getElementById('flag-label');
+      const flagged = btn.classList.toggle('bg-warning-container');
+      btn.classList.toggle('text-on-warning-container', flagged);
+      btn.classList.toggle('bg-light-surface-container-low', !flagged);
+      lbl.textContent = flagged ? 'Flagged for Review' : 'Flag for Review';
+    }
+    function openSubmitModal() { document.getElementById('submit-modal').hidden = false; }
+    function closeSubmitModal() { document.getElementById('submit-modal').hidden = true; }
+  </script>
+
+
+</body></html>
